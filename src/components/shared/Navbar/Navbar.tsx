@@ -20,7 +20,7 @@ const navigation = [
 const desktopLinkClass =
   "px-3 py-2 text-[12px] font-bold leading-none text-[#104170] transition hover:text-[#0d345a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#104170] focus-visible:ring-offset-2";
 const mobileLinkClass =
-  "flex min-h-11 items-center rounded-[6px] px-[14px] text-[18px] font-bold leading-6 text-[#104170] transition hover:bg-[#f1f6fb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#104170]";
+  "flex min-h-12 items-center rounded-none px-3 text-[16px] font-bold leading-6 text-[#104170] transition hover:bg-[#f1f6fb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#104170]";
 
 function LeadTypesDropdown({
   pathname,
@@ -87,10 +87,11 @@ function LeadTypesDropdown({
       <ul
         aria-label="Lead type categories"
         tabIndex={mobile ? undefined : 0}
-        className={`space-y-1 rounded-lg border border-[#dde6f0] bg-white p-1.5 ${
+        data-lenis-prevent={mobile ? "" : undefined}
+        className={`space-y-1 ${
           mobile
-            ? "ml-3"
-            : "absolute left-0 top-full max-h-[min(22rem,calc(100dvh-5rem))] min-w-52 overflow-y-auto overscroll-y-contain shadow-md [scrollbar-color:#8ba5c0_#f1f6fb] [scrollbar-gutter:stable] [scrollbar-width:thin] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#104170]"
+            ? "ml-3 max-h-[min(40dvh,18rem)] touch-pan-y overflow-y-auto overscroll-contain border-l-2 border-[#dce8f3] py-1 pl-3 pr-1 [-webkit-overflow-scrolling:touch] [scrollbar-color:#8ba5c0_#f1f6fb] [scrollbar-width:thin]"
+            : "absolute left-0 top-full max-h-[min(22rem,calc(100dvh-5rem))] min-w-52 overflow-y-auto overscroll-y-contain rounded-lg border border-[#dde6f0] bg-white p-1.5 shadow-md [scrollbar-color:#8ba5c0_#f1f6fb] [scrollbar-gutter:stable] [scrollbar-width:thin] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#104170]"
         }`}
       >
         <li>
@@ -98,7 +99,7 @@ function LeadTypesDropdown({
             href="/lead-types"
             aria-current={pathname === "/lead-types" ? "page" : undefined}
             onClick={select}
-            className="block rounded px-3 py-2 text-sm font-bold text-[#104170] hover:bg-[#f1f6fb]"
+            className="flex min-h-11 items-center rounded px-3 py-2 text-sm font-bold text-[#104170] hover:bg-[#f1f6fb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#104170]"
           >
             All Lead Types
           </Link>
@@ -112,7 +113,7 @@ function LeadTypesDropdown({
                 href={href}
                 aria-current={pathname === href ? "page" : undefined}
                 onClick={select}
-                className="block rounded px-3 py-2 text-sm text-[#104170] hover:bg-[#f1f6fb] aria-[current=page]:bg-[#f1f6fb] aria-[current=page]:font-extrabold"
+                className="flex min-h-11 items-center rounded px-3 py-2 text-sm text-[#104170] hover:bg-[#f1f6fb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#104170] aria-[current=page]:bg-[#f1f6fb] aria-[current=page]:font-extrabold"
               >
                 {category.name}
               </Link>
@@ -298,8 +299,9 @@ const Navbar = () => {
               aria-label="Mobile navigation"
               aria-modal="true"
               role="dialog"
+              data-lenis-prevent
               onClick={(event) => event.stopPropagation()}
-              className="absolute inset-x-4 top-4 max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-[10px] bg-white px-[18px] pb-[18px] pt-[22px] shadow-2xl"
+              className="absolute inset-x-4 top-4 max-h-[calc(100dvh-2rem)] touch-pan-y overflow-y-auto rounded-[10px] bg-white px-[18px] pb-[18px] pt-[22px] shadow-2xl [-webkit-overflow-scrolling:touch]"
             >
               <button
                 type="button"
@@ -309,7 +311,7 @@ const Navbar = () => {
               >
                 <X aria-hidden="true" size={24} strokeWidth={2.5} />
               </button>
-              <div className="flex flex-col gap-5 pt-9">
+              <div className="flex flex-col pt-9 [&>a]:border-b [&>a]:border-[#e5edf5] [&>details]:border-b [&>details]:border-[#e5edf5]">
                 {navigation.map((item) => item.href === "/lead-types" ? (
                   isMenuOpen && <LeadTypesDropdown key={`lead-types:${pathname}`} pathname={pathname} mobile onSelect={() => setIsMenuOpen(false)} />
                 ) : (
@@ -324,7 +326,7 @@ const Navbar = () => {
                   </Link>
                 ))}
               </div>
-              <div className="mt-6 flex flex-col gap-5">
+              <div className="mt-6 flex flex-col gap-3">
                 {isAuthenticated ? (
                   <button
                     type="button"
