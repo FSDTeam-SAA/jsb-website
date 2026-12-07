@@ -94,20 +94,20 @@ const DashboardHeader = () => {
     unreadNotificationsQuery.data?.data.unreadCount ?? 0;
 
   return (
-    <header className="sticky top-0 z-30 flex h-[75px] shrink-0 items-center justify-between border-b border-[#dbecff] bg-white px-4 md:px-6">
-      <div className="flex min-w-0 items-center gap-1 sm:gap-3">
+    <header className="sticky top-0 z-30 flex h-[75px] shrink-0 items-center justify-between border-b border-[#dbecff] bg-white px-2 sm:px-4 md:px-6">
+      <div className="flex min-w-0 items-center gap-0 sm:gap-3">
         <button
           type="button"
           onClick={() => setMobileNavOpen((open) => !open)}
           aria-expanded={mobileNavOpen}
           aria-controls="mobile-dashboard-navigation"
           aria-label="Toggle dashboard navigation"
-          className="grid size-10 place-items-center rounded-md text-[#104170] transition hover:bg-[#eef5ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087ce7] lg:hidden"
+          className="grid size-9 shrink-0 place-items-center rounded-md text-[#104170] transition hover:bg-[#eef5ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087ce7] lg:hidden sm:size-10"
         >
           {mobileNavOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
         <Image
-          className="h-auto w-[88px] shrink-0 sm:w-[100px] lg:hidden"
+          className="h-auto w-[72px] shrink-0 sm:w-[100px] lg:hidden"
           src="/images/footer_logo.png"
           alt="Foreclosure Gold"
           width={150}
@@ -117,26 +117,26 @@ const DashboardHeader = () => {
           Dashboard
         </h1>
       </div>
-      <div className="flex shrink-0 items-center gap-2 sm:gap-4">
+      <div className="flex shrink-0 items-center gap-0.5 sm:gap-4">
         <Link
           href="/dashboard/cart"
-          className="relative grid size-10 place-items-center rounded-md text-[#104170] transition hover:bg-[#eef5ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087ce7] focus-visible:ring-offset-2"
+          className="relative grid size-9 place-items-center rounded-md text-[#104170] transition hover:bg-[#eef5ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087ce7] focus-visible:ring-offset-2 sm:size-10"
           aria-label={`Open shopping cart, ${cartCount} item${cartCount === 1 ? "" : "s"}`}
           title={`${cartCount} item${cartCount === 1 ? "" : "s"} in cart`}
         >
-          <ShoppingCart size={28} strokeWidth={1.7} />
+          <ShoppingCart size={24} strokeWidth={1.7} className="sm:size-7" />
           <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full border-2 border-white bg-[#c20000] px-1 text-[10px] font-bold leading-none text-white">
             {displayCount(cartCount)}
           </span>
         </Link>
         <button
           onClick={() => setNotificationsOpen((open) => !open)}
-          className="relative grid size-10 place-items-center rounded-md text-[#104170] transition hover:bg-[#eef5ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087ce7] focus-visible:ring-offset-2"
+          className="relative grid size-9 place-items-center rounded-md text-[#104170] transition hover:bg-[#eef5ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087ce7] focus-visible:ring-offset-2 sm:size-10"
           aria-expanded={notificationsOpen}
           aria-label={`Open notifications, ${unreadNotificationCount} unread`}
           title={`${unreadNotificationCount} unread notification${unreadNotificationCount === 1 ? "" : "s"}`}
         >
-          <Bell size={28} strokeWidth={1.7} />
+          <Bell size={24} strokeWidth={1.7} className="sm:size-7" />
           <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full border-2 border-white bg-[#c20000] px-1 text-[10px] font-bold leading-none text-white">
             {displayCount(unreadNotificationCount)}
           </span>
