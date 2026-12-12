@@ -10,6 +10,7 @@ import {
   Percent,
   RefreshCw,
   ShoppingCart,
+  Trash2,
 } from "lucide-react";
 import { useSession } from "next-auth/react";
 import { type WheelEvent, useEffect, useMemo, useState } from "react";
@@ -18,6 +19,7 @@ import { toast } from "sonner";
 import {
   checkoutCart,
   getCart,
+  removeCartItem,
   type CartItem,
   type CartSummary,
   validatePromoCode,
@@ -122,6 +124,24 @@ const CartContainer = () => {
         error instanceof Error
           ? error.message
           : "We could not start checkout. Please try again.",
+      );
+    },
+  });
+
+  const removeMutation = useMutation({
+    mutationFn: (cartItemId: string) => {
+      if (!accessToken) throw new Error("Please sign in to update your cart.");
+      return removeCartItem(accessToken, cartItemId);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["cart", accessToken] });
+      toast.success("Lead removed from your cart.");
+    },
+    onError: (error) => {
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : "We could not remove this lead. Please try again.",
       );
     },
   });
@@ -235,14 +255,14 @@ const CartContainer = () => {
 
   return (
     <main className="min-w-0 flex-1 bg-[#f6f9fd]">
-      <div className="mx-auto flex min-h-[calc(100vh-75px)] max-w-[1800px] flex-col xl:h-[calc(100dvh-75px)] xl:min-h-0 xl:overflow-hidden xl:flex-row">
+      <div className="mx-auto flex min-h-[calc(100vh-75px)] w-full max-w-none flex-col xl:h-[calc(100dvh-75px)] xl:min-h-0 xl:overflow-hidden xl:flex-row">
         <section
           data-lenis-prevent
           onWheelCapture={handleCartWheel}
-          className="dashboard-summary-scroll min-w-0 flex-1 touch-pan-y px-4 py-6 sm:px-6 lg:px-8 xl:h-full xl:overflow-y-auto xl:overscroll-y-contain"
+          className="dashboard-summary-scroll min-w-0 flex-1 touch-pan-y px-4 py-6 sm:px-6 lg:px-6 xl:h-full xl:overflow-y-auto xl:overscroll-y-contain"
           aria-labelledby="cart-heading"
         >
-          <div className="mx-auto max-w-[1280px]">
+          <div className="mx-0 w-full max-w-none">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
                 <h1 id="cart-heading" className="text-xl font-bold leading-tight text-[#0e1224]">
@@ -293,6 +313,7 @@ const CartContainer = () => {
                         "Purchase Type",
                         "Price",
                         "Status",
+                        "Action",
                       ].map((heading) => (
                         <th key={heading} className="whitespace-nowrap px-3 py-4 font-medium">
                           {heading}
@@ -365,6 +386,18 @@ const CartContainer = () => {
                               {item.available ? "Available" : "Unavailable"}
                             </span>
                           </td>
+                          <td className="px-3 py-4 text-right">
+                            <button
+                              type="button"
+                              onClick={() => removeMutation.mutate(item.cartItemId)}
+                              disabled={removeMutation.isPending}
+                              aria-label={`Remove lead ${item.leadNumber} from cart`}
+                              title="Remove from cart"
+                              className="inline-flex size-8 items-center justify-center rounded-lg text-[#667085] transition hover:bg-[#fff0f1] hover:text-[#d92d20] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d92d20]"
+                            >
+                              <Trash2 size={16} aria-hidden="true" />
+                            </button>
+                          </td>
                         </tr>
                       );
                     })}
@@ -376,7 +409,7 @@ const CartContainer = () => {
         </section>
 
         <aside
-          className="w-full shrink-0 border-t border-[#e6edf5] bg-white xl:sticky xl:top-[75px] xl:flex xl:h-[calc(100vh-75px)] xl:w-[360px] xl:flex-col xl:border-l xl:border-t-0"
+          className="w-full shrink-0 border-t border-[#e6edf5] bg-white xl:sticky xl:top-[75px] xl:flex xl:h-[calc(100vh-75px)] xl:w-[320px] xl:flex-col xl:border-l xl:border-t-0"
           aria-label="Purchase summary"
         >
           <div className="shrink-0 px-4 pt-5 sm:px-6 xl:px-5">
