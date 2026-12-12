@@ -106,6 +106,12 @@ export const getCart = (accessToken: string) =>
     headers: { Authorization: `Bearer ${accessToken}` },
   });
 
+export const removeCartItem = (accessToken: string, cartItemId: string) =>
+  apiRequest(`/cart/items/${encodeURIComponent(cartItemId)}`, {
+    method: "DELETE",
+    headers: { Authorization: `Bearer ${accessToken}` },
+  });
+
 export const checkoutCart = (accessToken: string, input: CheckoutCartInput) =>
   jsonRequest<CheckoutResult>("/order/checkout", "POST", input, accessToken);
 
