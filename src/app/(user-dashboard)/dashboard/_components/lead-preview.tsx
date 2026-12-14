@@ -6,6 +6,7 @@ import Image from "next/image";
 import { Circle, Info, Lightbulb, X } from "lucide-react";
 import { toast } from "sonner";
 import { addToCart } from "@/lib/cart-api";
+import { leadTypeBadgeClass } from "@/lib/lead-type-styles";
 import type { MarketplaceLead } from "@/lib/marketplace-api";
 
 type PriceType = "SHARED" | "EXCLUSIVE";
@@ -158,7 +159,7 @@ const LeadPreview = ({
         <section className="px-4 pt-3">
           <div className="flex justify-end"><span className="rounded bg-[#e5eff9] px-2 py-1 text-xs font-medium text-[#177afe]">PROTECTED PREVIEW</span></div>
           <div className="mt-8">
-            <div className="flex items-center gap-2"><span className="rounded bg-[#fcdee0] px-2 py-1 text-xs font-medium text-[#8f4d4f]">{lead?.category.name ?? "Foreclosure"}</span><span className="rounded bg-[#d9fae9] px-2 py-1 text-xs font-medium text-[#05976a]">{lead ? lead.availability : "Shared"} Lead</span></div>
+            <div className="flex items-center gap-2"><span className={`rounded px-2 py-1 text-xs font-medium ${leadTypeBadgeClass(lead?.category.name ?? "Foreclosure")}`}>{lead?.category.name ?? "Foreclosure"}</span><span className="rounded bg-[#d9fae9] px-2 py-1 text-xs font-medium text-[#05976a]">{lead ? lead.availability : "Shared"} Lead</span></div>
             <h3 className="mt-4 text-xl font-bold text-[#0f1839]">{title}</h3>
             <p className="mt-2 text-sm font-medium text-[#878a9b]">{propertyType} Property</p>
           </div>

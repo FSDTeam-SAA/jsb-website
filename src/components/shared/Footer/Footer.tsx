@@ -57,7 +57,7 @@ const Footer = () => {
 
   return (
     <footer className="bg-white text-black">
-      <div className="container mx-auto px-4 pt-9 pb-8 lg:min-h-[318px] lg:px-0 lg:pb-0 lg:pt-10">
+      <div className="container mx-auto px-4 pb-10 pt-9 sm:pb-12 lg:min-h-[318px] lg:px-0 lg:pb-12 lg:pt-10">
         <div className="grid grid-cols-3 gap-x-4 gap-y-6 lg:flex lg:items-start lg:justify-between lg:gap-0">
           <section className="col-span-3 max-w-none lg:col-span-1 lg:max-w-[230px]">
             <Link href="/" aria-label="Foreclosure Gold home" className="inline-flex rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#104a7d] focus-visible:ring-offset-2">
@@ -119,10 +119,10 @@ const Footer = () => {
         </div>
       </div>
 
-      <div className=" bg-[#104a7d] text-white ">
-        <div className="container mx-auto flex flex-col items-center justify-center gap-4 px-16 py-3 text-sm font-medium sm:flex-row sm:justify-center lg:min-h-[35px] lg:px-0 lg:py-0 lg:text-[11px]">
-          <p className="whitespace-nowrap text-center text-[15px]">© 2026 Foreclosure Gold. All rights reserved.</p>
-          <div className="flex items-center gap-2">
+      <div className="bg-[#104a7d] text-white">
+        <div className="container mx-auto flex flex-col items-center justify-center gap-3 px-4 py-3.5 text-sm font-medium sm:flex-row sm:gap-4 sm:px-6 lg:min-h-[40px] lg:px-0 lg:py-2.5 lg:text-xs">
+          <p className="text-center text-sm sm:whitespace-nowrap lg:text-xs">© 2026 Foreclosure Gold. All rights reserved.</p>
+          <div className="flex items-center gap-2 text-xs sm:text-sm lg:text-xs">
             <Link href="/privacy-policy" className="transition hover:text-white/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">Privacy Policy</Link>
             <span aria-hidden="true">|</span>
             <Link href="/terms-and-conditions" className="transition hover:text-white/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">Terms &amp; Conditions</Link>

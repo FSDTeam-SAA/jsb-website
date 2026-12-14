@@ -14,6 +14,7 @@ import {
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { addMultipleToCart } from "@/lib/cart-api";
+import { leadTypeBadgeClass } from "@/lib/lead-type-styles";
 import { createSavedSearch } from "@/lib/saved-search-api";
 import {
   getMarketplaceLeads,
@@ -21,13 +22,6 @@ import {
   type MarketplaceLead,
 } from "@/lib/marketplace-api";
 
-const leadTag: Record<string, string> = {
-  "Foreclosure Auction": "bg-[#ffe9ed] text-[#fb5570]",
-  "Pre-Foreclosure": "bg-[#fff2dd] text-[#ca8a04]",
-  "Tax Deed Auction": "bg-[#f3eaff] text-[#a855f7]",
-  "Bank Owned / REO": "bg-[#eee8ff] text-[#6d42d8]",
-  "Short Sale": "bg-[#dff8f7] text-[#0ca59f]",
-};
 const emptyLeads: MarketplaceLead[] = [];
 const pageSizes = [10, 25, 50] as const;
 
@@ -369,7 +363,7 @@ const FindLeadsResults = ({
                       <input type="checkbox" checked={selected.includes(lead.id)} onChange={() => toggle(lead.id)} className="accent-[#087ce7]" aria-label={`Select lead ${lead.leadNumber}`} />
                     </td>
                     <td className="px-2 py-2">
-                      <span className={`rounded px-1.5 py-1 ${leadTag[lead.category.name] ?? "bg-[#edf2f7] text-[#475467]"}`}>{lead.category.name}</span>
+                      <span className={`rounded px-1.5 py-1 ${leadTypeBadgeClass(lead.category.name)}`}>{lead.category.name}</span>
                     </td>
                     <td className="max-w-[115px] px-2 py-2">{location(lead)}</td>
                     <td className="px-2 py-2">{lead.propertyType ?? "—"}</td>
@@ -408,7 +402,7 @@ const FindLeadsResults = ({
                     />
                     <div className="min-w-0 flex-1">
                       <div className="flex items-start justify-between gap-3">
-                        <span className={`w-fit rounded px-2 py-1 text-xs font-medium ${leadTag[lead.category.name] ?? "bg-[#edf2f7] text-[#475467]"}`}>
+                        <span className={`w-fit rounded px-2 py-1 text-xs font-medium ${leadTypeBadgeClass(lead.category.name)}`}>
                           {lead.category.name}
                         </span>
                         <span className="shrink-0 text-sm font-bold text-[#17212e]">

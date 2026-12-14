@@ -2,6 +2,7 @@
 
 import { Home, Mail, MapPin, Phone, X } from "lucide-react";
 
+import { leadTypeBadgeClass } from "@/lib/lead-type-styles";
 import type { PurchasedLead } from "@/lib/purchased-leads-api";
 
 type LeadDetailsModalProps = {
@@ -93,7 +94,7 @@ const LeadDetailsModal = ({
           >
             <div className="relative flex h-full min-h-[130px] flex-col justify-between">
               <div className="flex flex-wrap gap-2">
-                <span className="rounded-full bg-white/15 px-2.5 py-1 text-xs font-semibold backdrop-blur-sm">
+                <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${leadTypeBadgeClass(lead.category.name)}`}>
                   {lead.category.name}
                 </span>
                 <span

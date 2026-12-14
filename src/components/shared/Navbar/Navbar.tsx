@@ -90,8 +90,8 @@ function LeadTypesDropdown({
         data-lenis-prevent={mobile ? "" : undefined}
         className={`space-y-1 ${
           mobile
-            ? "ml-3 max-h-[min(40dvh,18rem)] touch-pan-y overflow-y-auto overscroll-contain border-l-2 border-[#dce8f3] py-1 pl-3 pr-1 [-webkit-overflow-scrolling:touch] [scrollbar-color:#8ba5c0_#f1f6fb] [scrollbar-width:thin]"
-            : "absolute left-0 top-full max-h-[min(22rem,calc(100dvh-5rem))] min-w-52 overflow-y-auto overscroll-y-contain rounded-lg border border-[#dde6f0] bg-white p-1.5 shadow-md [scrollbar-color:#8ba5c0_#f1f6fb] [scrollbar-gutter:stable] [scrollbar-width:thin] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#104170]"
+            ? "ml-3 border-l-2 border-[#dce8f3] py-1 pl-3 pr-1"
+            : "absolute left-0 top-full max-h-[calc(100dvh-5.5rem)] min-w-64 overflow-y-auto overscroll-y-contain rounded-lg border border-[#dde6f0] bg-white p-1.5 shadow-md [scrollbar-color:#8ba5c0_#f1f6fb] [scrollbar-gutter:stable] [scrollbar-width:thin] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#104170]"
         }`}
       >
         <li>
@@ -99,7 +99,9 @@ function LeadTypesDropdown({
             href="/lead-types"
             aria-current={pathname === "/lead-types" ? "page" : undefined}
             onClick={select}
-            className="flex min-h-11 items-center rounded px-3 py-2 text-sm font-bold text-[#104170] hover:bg-[#f1f6fb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#104170]"
+            className={`flex items-center rounded px-3 py-2 text-sm font-bold text-[#104170] hover:bg-[#f1f6fb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#104170] aria-[current=page]:bg-[#f1f6fb] aria-[current=page]:font-extrabold ${
+              mobile ? "min-h-11" : "min-h-9 whitespace-nowrap"
+            }`}
           >
             All Lead Types
           </Link>
@@ -113,7 +115,9 @@ function LeadTypesDropdown({
                 href={href}
                 aria-current={pathname === href ? "page" : undefined}
                 onClick={select}
-                className="flex min-h-11 items-center rounded px-3 py-2 text-sm text-[#104170] hover:bg-[#f1f6fb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#104170] aria-[current=page]:bg-[#f1f6fb] aria-[current=page]:font-extrabold"
+                className={`flex items-center rounded px-3 py-2 text-sm text-[#104170] hover:bg-[#f1f6fb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#104170] aria-[current=page]:bg-[#f1f6fb] aria-[current=page]:font-extrabold ${
+                  mobile ? "min-h-11" : "min-h-9 whitespace-nowrap"
+                }`}
               >
                 {category.name}
               </Link>
