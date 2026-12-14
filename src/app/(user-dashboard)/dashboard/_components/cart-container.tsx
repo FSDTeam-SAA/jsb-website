@@ -16,6 +16,7 @@ import { useSession } from "next-auth/react";
 import { type WheelEvent, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 
+import { leadTypeBadgeClass } from "@/lib/lead-type-styles";
 import {
   checkoutCart,
   getCart,
@@ -25,17 +26,6 @@ import {
   validatePromoCode,
   type ValidatePromoCodeResult,
 } from "@/lib/cart-api";
-
-const leadTypeClasses: Record<string, string> = {
-  Foreclosure: "bg-[#ffe9ed] text-[#ef4765]",
-  "Foreclosure Auction": "bg-[#ffe9ed] text-[#ef4765]",
-  "Tax Lien": "bg-[#f3eaff] text-[#a855f7]",
-  "Tax Deed Auction": "bg-[#f3eaff] text-[#a855f7]",
-  "Pre-Foreclosure": "bg-[#fff2dd] text-[#b7791f]",
-  Bankruptcy: "bg-[#dff8f7] text-[#0c8e88]",
-  "Bank Owned / REO": "bg-[#eee8ff] text-[#6d42d8]",
-  "REO/Bank-Owned": "bg-[#eee8ff] text-[#6d42d8]",
-};
 
 const emptyCartItems: CartItem[] = [];
 
@@ -350,8 +340,7 @@ const CartContainer = () => {
                             <span
                               className={
                                 "inline-flex whitespace-nowrap rounded-full px-2 py-1 text-[10px] font-medium " +
-                                (leadTypeClasses[item.categoryName] ||
-                                  "bg-slate-100 text-slate-600")
+                                leadTypeBadgeClass(item.categoryName)
                               }
                             >
                               {item.categoryName}

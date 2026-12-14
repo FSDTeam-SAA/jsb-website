@@ -1,39 +1,13 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { BadgeDollarSign, Building2, FileSearch, House, HouseHeart, HousePlus, type LucideIcon } from "lucide-react";
 import Link from "next/link";
-import { useSession } from "next-auth/react";
 import { useState } from "react";
-import { apiRequest } from "@/lib/api";
+import { iconForCategory } from "@/lib/category-icons";
 import { getCategoryDescriptionText, parseCategoryDescription } from "@/lib/category-description";
+import { categoryHref, publicCategoriesQueryOptions } from "@/lib/public-categories";
 
-type Category = {
-  id: string;
-  name: string;
-  description: string | null;
-  logo: string | null;
-  isActive: boolean;
-  agePricingEnabled: boolean;
-  sharedBasePrice: number | string | null;
-  exclusiveBasePrice: number | string | null;
-  createdAt: string;
-  updatedAt: string;
-};
-
-const getCategories = () => apiRequest<Category[]>("/categories");
 const INITIAL_CATEGORY_COUNT = 6;
-
-const categoryIcons: Record<string, LucideIcon> = {
-  "pre-foreclosure": HousePlus,
-  "foreclosure auction": Building2,
-  "bank owned / reo": House,
-  "tax deed auction": BadgeDollarSign,
-  "short sale": HouseHeart,
-};
-
-const iconForCategory = (name: string) =>
-  categoryIcons[name.trim().toLowerCase()] ?? FileSearch;
 
 const LeadTypeCardSkeleton = () => (
   <article aria-hidden="true" className="flex h-[220px] animate-pulse flex-col rounded-[18px] border border-black/10 p-4 shadow-[0_0_2px_rgba(0,0,0,0.25)] lg:h-[310px] lg:p-10">
@@ -64,13 +38,8 @@ const CategoriesNotFound = () => (
 
 const ExploreLeadTypes = () => {
   const [showAllCategories, setShowAllCategories] = useState(false);
-  const { status } = useSession();
-  const categoriesQuery = useQuery({
-    queryKey: ["categories"],
-    queryFn: getCategories,
-    staleTime: 5 * 60 * 1000,
-  });
-  const categories = categoriesQuery.data?.data ?? [];
+  const categoriesQuery = useQuery(publicCategoriesQueryOptions);
+  const categories = categoriesQuery.data ?? [];
   const visibleCategories = showAllCategories
     ? categories
     : categories.slice(0, INITIAL_CATEGORY_COUNT);
@@ -111,18 +80,18 @@ const ExploreLeadTypes = () => {
                 const description = getCategoryDescriptionText(parseCategoryDescription(category.description));
 
                 return (
-                  <article key={category.id} className="flex h-[220px] flex-col rounded-[18px] border border-black/10 p-4 shadow-[0_0_2px_rgba(0,0,0,0.25)] lg:h-[310px] lg:p-10">
+                  <article key={category.id} className="flex min-h-[228px] flex-col rounded-[18px] border border-black/10 p-4 shadow-[0_0_2px_rgba(0,0,0,0.25)] lg:min-h-[310px] lg:p-10">
                     <span className="flex size-[38px] items-center justify-center rounded-[6px] border border-[#bcd8f2] bg-[#d1e4f6] text-[#104170] lg:size-[72px] lg:rounded-xl">
                       <Icon aria-hidden="true" size={24} strokeWidth={2.4} className="lg:scale-150" />
                     </span>
-                    <h3 className="mt-6 text-base font-bold leading-none tracking-[-0.035em] text-[#104170] lg:text-2xl">
+                    <h3 className="mt-5 text-base font-bold leading-tight tracking-[-0.035em] text-[#104170] lg:mt-6 lg:text-2xl">
                       {category.name}
                     </h3>
-                    <p className="mt-1 line-clamp-3 max-w-[240px] text-xs font-medium leading-[1.2] text-black lg:text-sm">
+                    <p className="mb-4 mt-2 line-clamp-2 max-w-[260px] text-xs font-medium leading-[1.45] text-[#222] lg:text-sm">
                       {description || "Explore lead opportunities in this category."}
                     </p>
                     <Link
-                      href={status === "authenticated" ? `/dashboard/find-leads?categoryId=${encodeURIComponent(category.id)}` : "/login"}
+                      href={categoryHref(category.id)}
                       className="mt-auto inline-flex h-9 w-fit items-center justify-center rounded-[8px] bg-[#104170] px-3 text-sm font-bold text-white transition hover:bg-[#0b3b65] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#104170] focus-visible:ring-offset-2"
                     >
                       Find Leads

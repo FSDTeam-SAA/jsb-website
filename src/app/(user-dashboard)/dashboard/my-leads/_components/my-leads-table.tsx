@@ -3,6 +3,7 @@
 import { Search } from "lucide-react";
 import { useMemo, useState } from "react";
 
+import { leadTypeBadgeClass } from "@/lib/lead-type-styles";
 import type {
   PurchasedLead,
   PurchasedLeadsMeta,
@@ -23,14 +24,6 @@ type MyLeadsTableProps = {
 };
 
 const pageSizes = [10, 25, 50];
-
-const leadTypeClass: Record<string, string> = {
-  Foreclosure: "bg-[#ffe9ed] text-[#fb5570]",
-  "Pre-Foreclosure": "bg-[#fff2dd] text-[#ca8a04]",
-  "Tax Lien": "bg-[#f3eaff] text-[#a855f7]",
-  Bankruptcy: "bg-[#dff8f7] text-[#0ca59f]",
-  "REO/Bank-Owned": "bg-[#eee8ff] text-[#6d42d8]",
-};
 
 const formatCurrency = (amount: number) =>
   new Intl.NumberFormat("en-US", {
@@ -157,7 +150,7 @@ const MyLeadsTable = ({
                       <span
                         className={
                           "rounded px-1.5 py-1 " +
-                          (leadTypeClass[leadType] || "bg-slate-100 text-slate-600")
+                          leadTypeBadgeClass(leadType)
                         }
                       >
                         {leadType}

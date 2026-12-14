@@ -13,6 +13,7 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
 import { apiRequest } from "@/lib/api";
+import { leadTypeBadgeClass } from "@/lib/lead-type-styles";
 import {
   getMarketplaceLeads,
   type MarketplaceFilters,
@@ -37,17 +38,6 @@ const initialFilters: MarketplaceFilters = {
   limit: 25,
   sortBy: "createdAt",
   sortOrder: "desc",
-};
-
-const leadTags: Record<string, string> = {
-  "Foreclosure Auction": "bg-[#ffe9ed] text-[#fb5570]",
-  Foreclosure: "bg-[#ffe9ed] text-[#fb5570]",
-  "Pre-Foreclosure": "bg-[#fff2dd] text-[#ca8a04]",
-  "Tax Deed Auction": "bg-[#f4e9ff] text-[#a855f7]",
-  "Tax Lien": "bg-[#f4e9ff] text-[#a855f7]",
-  Bankruptcy: "bg-[#dff8f7] text-[#09a6a0]",
-  "Bank Owned / REO": "bg-[#eee8ff] text-[#6d42d8]",
-  "REO/Bank-Owned": "bg-[#eee8ff] text-[#6d42d8]",
 };
 
 const sortOptions = [
@@ -782,7 +772,7 @@ const DashboardMarketplace = () => {
                       </td>
                       <td className="px-3 py-2">
                         <span
-                          className={`rounded px-2 py-1 ${leadTags[lead.category.name] ?? "bg-[#edf2f7] text-[#475467]"}`}
+                          className={`rounded px-2 py-1 ${leadTypeBadgeClass(lead.category.name)}`}
                         >
                           {lead.category.name}
                         </span>
