@@ -4,6 +4,7 @@
 import { Minus, Plus } from "lucide-react";
 import { useId, useState } from "react";
 
+// faqs data 
 const faqs = [
   {
     question: "What is Foreclosure Gold?",
