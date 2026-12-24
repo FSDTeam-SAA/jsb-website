@@ -53,12 +53,10 @@ const Faq = () => {
               id="faq-heading"
               className="mt-6 text-balance text-xl font-bold leading-snug tracking-[-0.035em] text-[#104170] md:text-2xl lg:text-[34px]"
             >
-              Common Questions About
-              <br className="hidden lg:block" /> Our Coverage &amp; Services
+              Frequently Asked Questions
             </h2>
             <p className="mt-5 max-w-[450px] text-xs font-normal leading-relaxed text-black lg:text-sm">
-              We&apos;ve answered the most common questions to make choosing and
-              managing your Leads.
+              Find answers to common questions about Foreclosure Gold, our available lead types, and how to find, purchase, and manage leads. Everything you need to know to get started with confidence.
             </p>
             {/* <Link
               href="#faq"
